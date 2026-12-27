@@ -172,6 +172,29 @@ dd{margin:0;font-weight:800;text-align:right;overflow-wrap:anywhere}
 }
 details{border-bottom:1px solid #d4e3f2}
 summary{padding:1.05rem 0;font-weight:800;cursor:pointer;color:var(--azul)}
+.texto-sobre{
+  padding:.4rem 0 1rem 1rem;
+  border-left:4px solid var(--azul-medio);
+  margin:.2rem 0 1rem .2rem;
+  text-align:justify;
+  hyphens:auto;
+  color:var(--texto);
+}
+.texto-sobre p{
+  margin:0 0 .85rem;
+  line-height:1.68;
+  font-size:.96rem;
+}
+.texto-sobre p:last-child{
+  margin-bottom:0;
+}
+.destaque-sobre{
+  background:var(--azul-claro);
+  padding:.75rem .95rem;
+  border-radius:12px;
+  color:var(--azul);
+  text-align:left;
+}
 footer{
   background:var(--padrao-escuro),linear-gradient(180deg,var(--azul) 0%,var(--azul-escuro) 100%);
   color:#fff;padding:2rem 0;text-align:center;box-shadow:inset 0 8px 22px rgba(0,0,0,.25)
@@ -337,7 +360,16 @@ footer p{margin:0}
       <details><summary>Quanto tempo demora?</summary><p>O banho leva cerca de 1 hora. Com tosa, cerca de 2 horas. Avisamos quando o pet estiver pronto.</p></details>
       <details><summary>Preciso levar alguma coisa?</summary><p>Só a carteira de vacinação. Toalhas e produtos são por nossa conta.</p></details>
       <details><summary>Posso mudar ou cancelar?</summary><p>Pode, sem custo. Pedimos apenas que avise até 3 horas antes.</p></details>
-      <details><summary>Quem somos?</summary><p>Mais do que um espaço de banho e tosa, somos uma família apaixonada pelo universo pet.  Nossa história começou em 2020, movida por um propósito muito simples e verdadeiro: transformar a nossa grande paixão pelos animais em um lugar onde eles pudessem ser tratados com o mesmo carinho, respeito e dedicação que recebem em casa.  Acreditamos que cada pet tem sua própria personalidade, seu tempo e suas necessidades.  Por isso, nossa equipe familiar se dedica todos os dias a oferecer um atendimento acolhedor, seguro e cheio de amor. Do banho relaxante à tosa feita com todo cuidado, fazemos de tudo para que o momento de beleza e higiene seja leve, feliz e tranquilo para o seu melhor amigo.  Desde 2020, nosso maior orgulho é cuidar do seu pet da melhor forma possível, porque aqui ele também faz parte da família.o.</p></details>
+      <details class="sobre">
+        <summary>Quem somos?</summary>
+        <div class="texto-sobre">
+          <p>Mais do que um espaço de banho e tosa, somos uma <strong>família apaixonada pelo universo pet</strong>. Nossa história começou em <strong>2020</strong>, movida por um propósito muito simples e verdadeiro:</p>
+          <p>Transformar a nossa grande paixão pelos animais em um lugar onde eles pudessem ser tratados com o mesmo <strong>carinho, respeito e dedicação</strong> que recebem em casa.</p>
+          <p>Acreditamos que cada pet tem sua própria personalidade, seu tempo e suas necessidades. Por isso, nossa equipe familiar se dedica todos os dias a oferecer um atendimento <strong>acolhedor, seguro e cheio de amor</strong>.</p>
+          <p>Do banho relaxante à tosa feita com todo cuidado, fazemos de tudo para que o momento de beleza e higiene seja leve, feliz e tranquilo para o seu melhor amigo.</p>
+          <p class="destaque-sobre">Desde 2020, nosso maior orgulho é cuidar do seu pet da melhor forma possível — <strong>porque aqui ele também faz parte da família.</strong></p>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -438,7 +470,7 @@ function montarResumo(){
     const div = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
     dt.textContent = a; dd.textContent = b; div.append(dt, dd); return div;
   }));
-  const msg = "Olá, Marias Pets! Quero marcar um horário:\n" + linhas.map(l => l.join(": ")).join("\n");
+  const msg = "Olá, Maria´s Pets! Quero marcar um horário:\n" + linhas.map(l => l.join(": ")).join("\n");
   $("zap").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 }
 
