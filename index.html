@@ -121,6 +121,7 @@ progress{width:100%;height:14px;accent-color:var(--azul);margin-bottom:1.35rem;b
 fieldset{border:0;padding:0;margin:0 0 1.3rem;min-width:0}
 legend{padding:0;font-weight:800;margin-bottom:.65rem}
 .opcoes{display:grid;gap:.75rem}
+.opcoes.duas-col{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
 .dias{grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr))}
 .horas{grid-template-columns:repeat(auto-fill,minmax(6rem,1fr))}
 .opcao{
@@ -146,6 +147,12 @@ label.campo{display:block;font-weight:700;margin-bottom:1.1rem}
   font:inherit;border:2px solid var(--borda);border-radius:13px;color:inherit;
   background:#fff;box-shadow:inset 0 2px 6px rgba(13,59,102,.08)
 }
+.bloco-taxi{
+  background:var(--azul-claro);border:1px solid rgba(13,59,102,.18);
+  border-radius:18px;padding:1rem 1.05rem;margin-bottom:1.2rem
+}
+.bloco-taxi fieldset{margin-bottom:.75rem}
+.bloco-taxi .campo{margin-bottom:0}
 .erro{color:var(--erro);font-weight:800}
 .erro:empty{display:none}
 .acoes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem}
@@ -222,7 +229,7 @@ footer p{margin:0}
 
 <header>
   <div class="area topo">
-    <a class="marca" href="#inicio">Marias Pets</a>
+    <a class="marca" href="#inicio">Maria´s Pets</a>
     <nav aria-label="Menu principal">
       <a class="link" href="#precos">Preços</a>
       <a class="link" href="#local">Onde fica</a>
@@ -239,7 +246,7 @@ footer p{margin:0}
       <h1>Banho e tosa com calma e carinho</h1>
       <p>Cuidamos de cães e gatos de todos os tamanhos. Escolha o dia e a hora em 4 passos simples.</p>
       <p><a class="botao destaque" href="#agendar">Marcar horário</a></p>
-      <p>Prefere ligar? <a href="tel:+5511954728033">(11) 95472-8033</a></p>
+      <p>Prefere ligar? <a href="tel:+5511972011217">(11) 97201-1217</a></p>
     </div>
     <svg viewBox="0 0 440 248" role="img" aria-label="Logo Maria's Pets Banho e Tosa com patinhas vermelhas">
       <defs>
@@ -317,6 +324,15 @@ footer p{margin:0}
           <input name="nomePet" autocomplete="off" maxlength="40"></label>
         <label class="campo">Seu telefone com DDD
           <input name="fone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(00) 00000-0000"></label>
+
+        <div class="bloco-taxi">
+          <fieldset>
+            <legend>Precisa que o táxi busque o pet em casa?</legend>
+            <div class="opcoes duas-col" id="opcoesTaxi"></div>
+          </fieldset>
+          <label class="campo" id="campoEndereco" hidden>Endereço completo para buscar e devolver
+            <input name="endereco" autocomplete="street-address" maxlength="160" placeholder="Rua, número, bairro, referência"></label>
+        </div>
       </div>
 
       <div class="passo" hidden>
@@ -325,7 +341,7 @@ footer p{margin:0}
         <p>Toque no botão abaixo e depois em <b>enviar</b> no WhatsApp. Nós respondemos confirmando o horário. O pagamento é feito na loja.</p>
         <div class="fim">
           <a class="botao destaque" id="zap" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
-          <a class="botao" href="tel:+5511954728033">Prefiro ligar</a>
+          <a class="botao" href="tel:+5511972011217">Prefiro ligar</a>
         </div>
         <br>
       </div>
@@ -351,7 +367,7 @@ footer p{margin:0}
   <div class="area duas">
     <div>
       <h2>Onde fica</h2>
-      <p><b>Rua das Patinhas, 123</b><br>Jardim Feliz, Cidade Exemplo<br>Em frente à Praça do Sol</p>
+      <p><b>Rua Jean de Lery, 25</b><br>Jardim Camila, Mogi das Cruzes<br></p>
       <p><b>Segunda a sexta:</b> 9h às 18h<br><b>Sábado:</b> 9h às 14h<br><b>Domingo:</b> fechado</p>
       <p>Entrada sem degraus e vaga para estacionar na porta.</p>
     </div>
@@ -375,11 +391,11 @@ footer p{margin:0}
 </section>
 </main>
 
-<footer><div class="area"><p><b>Marias Pets</b><br>Rua das Patinhas, 123 · (11) 95472-8033</p></div></footer>
+<footer><div class="area"><p><b>Maria´s Pets</b><br>Rua Jean de Lery, 25 · (11) 97201-1217<br>Deus Abençoe</p></div></footer>
 
 <script>
 // ====== EDITE AQUI ======
-const WHATSAPP = "5511954728033"; // 55 + DDD + número
+const WHATSAPP = "5511972011217"; // 55 + DDD + número
 const PETS = [
   {id:"p", nome:"Cachorro pequeno", info:"Até 10 kg"},
   {id:"m", nome:"Cachorro médio",   info:"De 10 a 25 kg"},
@@ -391,9 +407,28 @@ const SERVICOS = [
   {id:"higienica",nome:"Banho e tosa higiênica", info:"Banho, unhas e tosa das áreas íntimas", preco:{p:70,m:95,g:130,c:105}},
   {id:"completa", nome:"Banho e tosa completa",  info:"Banho, unhas e tosa do corpo todo",     preco:{p:95,m:125,g:170,c:140}}
 ];
-const HORAS_SEMANA = [9,10,11,13,14,15,16];
-const HORAS_SABADO = [9,10,11,12];
+const TAXI_PRECO_POR_PET = {p:20, m:25, g:35, c:25}; // ida e volta (R$)
+const HORAS_SEMANA = [9,10,11,12,13,14,15,16];
+const HORAS_SABADO = [9,10,11,12,13];
 const DIAS_VISIVEIS = 8;
+
+// ====== FERIADOS (MM-DD fixos + AAAA-MM-DD móveis/municipais) ======
+const FERIADOS_FIXOS = [
+  "01-01", // Confraternização universal
+  "04-21", // Tiradentes
+  "05-01", // Dia do Trabalho
+  "07-09", // Revolução Constitucionalista (SP)
+  "09-01", // Aniversário de Mogi das Cruzes
+  "09-07", // Independência do Brasil
+  "10-12", // Nossa Senhora Aparecida
+  "11-02", // Finados
+  "11-15", // Proclamação da República
+  "11-20", // Consciência Negra
+  "12-25"  // Natal
+];
+const FERIADOS_EXTRA = new Set([
+  // Adicione feriados móveis ou emendas/folgas da loja, ex.: "2027-02-09", "2027-03-26"
+]);
 // ========================
 
 const $ = id => document.getElementById(id);
@@ -406,25 +441,82 @@ const opcao = (grupo, id, nome, info = "", preco = "", marcado = false) =>
   `<label class="opcao"><input type="radio" name="${grupo}" value="${id}" ${marcado ? "checked" : ""}>
    <span>${nome}${info ? `<small>${info}</small>` : ""}</span>${preco ? `<b>${preco}</b>` : ""}</label>`;
 
+function precoTaxiAtual(){
+  const idPet = valor("pet");
+  return TAXI_PRECO_POR_PET[idPet] ?? 25;
+}
+
+function renderizarOpcoesTaxi(){
+  const atualTaxi = valor("taxi") || "nao";
+  const valorTaxi = precoTaxiAtual();
+  $("opcoesTaxi").innerHTML = [
+    opcao("taxi", "nao", "Não", "Levo e busco na loja", "Grátis", atualTaxi === "nao"),
+    opcao("taxi", "sim", "Sim", "Buscar e devolver em casa", reais(valorTaxi), atualTaxi === "sim")
+  ].join("");
+  alternarEnderecoTaxi();
+}
+
+function alternarEnderecoTaxi(){
+  const usaTaxi = valor("taxi") === "sim";
+  $("campoEndereco").hidden = !usaTaxi;
+  if (!usaTaxi) form.elements.endereco.value = "";
+}
+
 function horasLivres(data){
   const agora = new Date();
   const lista = data.getDay() === 6 ? HORAS_SABADO : HORAS_SEMANA;
   return data.toDateString() === agora.toDateString() ? lista.filter(h => h > agora.getHours()) : lista;
 }
 
-const dias = [];
-for (let i = 0; dias.length < DIAS_VISIVEIS; i++){
-  const h = new Date();
-  const d = new Date(h.getFullYear(), h.getMonth(), h.getDate() + i);
-  if (d.getDay() !== 0 && horasLivres(d).length) dias.push(d);
+const chaveISO = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+const chaveMesDia = (d) =>
+  `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+function ehFeriado(d){
+  return FERIADOS_FIXOS.includes(chaveMesDia(d)) || FERIADOS_EXTRA.has(chaveISO(d));
 }
+
 const dataTexto = (d, o) => d.toLocaleDateString("pt-BR", o);
 
+function calcularDiasDisponiveis(){
+  const lista = [];
+  for (let i = 0; lista.length < DIAS_VISIVEIS; i++){
+    const h = new Date();
+    const d = new Date(h.getFullYear(), h.getMonth(), h.getDate() + i);
+    if (d.getDay() !== 0 && !ehFeriado(d) && horasLivres(d).length) lista.push(d);
+  }
+  return lista;
+}
+
+let dias = [];
+function renderizarDias(){
+  dias = calcularDiasDisponiveis();
+  $("dias").innerHTML = dias.map((d, i) => opcao("dia", i,
+    dataTexto(d, {weekday:"long"}).replace("-feira", ""), dataTexto(d, {day:"numeric", month:"short"}))).join("");
+}
+
 $("pets").innerHTML = PETS.map(p => opcao("pet", p.id, p.nome, p.info)).join("");
-$("dias").innerHTML = dias.map((d, i) => opcao("dia", i,
-  dataTexto(d, {weekday:"long"}).replace("-feira", ""), dataTexto(d, {day:"numeric", month:"short"}))).join("");
+renderizarDias();
+renderizarOpcoesTaxi();
 $("tabela").innerHTML = SERVICOS.map(s => `<div><h3>${s.nome}</h3><p>${s.info}</p><dl>${
   PETS.map(p => `<div><dt>${p.nome}</dt><dd>${reais(s.preco[p.id])}</dd></div>`).join("")}</dl></div>`).join("");
+
+(async function carregarFeriadosAPI(){
+  const anoAtual = new Date().getFullYear();
+  for (const ano of [anoAtual, anoAtual + 1]){
+    try {
+      const resp = await fetch(`https://brasilapi.com.br/api/feriados/v1/${ano}`);
+      if (!resp.ok) continue;
+      const dados = await resp.json();
+      dados.forEach((item) => { if (item?.date) FERIADOS_EXTRA.add(item.date); });
+    } catch (_) {
+      // Sem internet ou bloqueio: mantém FERIADOS_FIXOS + FERIADOS_EXTRA
+    }
+  }
+  if (!valor("dia")) renderizarDias();
+})();
 
 form.addEventListener("change", e => {
   $("erro").textContent = "";
@@ -432,12 +524,17 @@ form.addEventListener("change", e => {
     const antes = valor("servico");
     $("servicos").innerHTML = SERVICOS.map(s =>
       opcao("servico", s.id, s.nome, s.info, reais(s.preco[valor("pet")]), s.id === antes)).join("");
+    renderizarOpcoesTaxi();
   }
   if (e.target.name === "dia"){
     const antes = valor("hora");
     $("horas").innerHTML = horasLivres(dias[valor("dia")]).map(h =>
       opcao("hora", h, h + "h", "", "", String(h) === antes)).join("");
     $("blocoHoras").hidden = false;
+  }
+  if (e.target.name === "taxi"){
+    alternarEnderecoTaxi();
+    if (valor("taxi") === "sim") form.elements.endereco.focus();
   }
 });
 
@@ -451,12 +548,21 @@ function verificar(){
     if (!valor("nomePet").trim()) return ["Escreva o nome do pet.", "nomePet"];
     const n = valor("fone").replace(/\D/g, "").length;
     if (n < 10 || n > 13) return ["Confira o telefone. Ele precisa ter o DDD e o número.", "fone"];
+    if (valor("taxi") === "sim" && !valor("endereco").trim()){
+      return ["Informe o endereço completo para o táxi buscar o pet.", "endereco"];
+    }
   }
 }
 
 function montarResumo(){
   const pet = PETS.find(p => p.id === valor("pet"));
   const serv = SERVICOS.find(s => s.id === valor("servico"));
+  const usaTaxi = valor("taxi") === "sim";
+  const valorServico = serv.preco[pet.id];
+  const valorTaxi = usaTaxi ? precoTaxiAtual() : 0;
+  const total = valorServico + valorTaxi;
+  const endereco = valor("endereco").trim();
+
   const linhas = [
     ["Pet", `${valor("nomePet").trim()} (${pet.nome.toLowerCase()})`],
     ["Serviço", serv.nome],
@@ -464,7 +570,9 @@ function montarResumo(){
     ["Hora", valor("hora") + "h"],
     ["Seu nome", valor("nome").trim()],
     ["Telefone", valor("fone").trim()],
-    ["Valor", reais(serv.preco[pet.id])]
+    ["Táxi pet", usaTaxi ? `Sim (${reais(valorTaxi)})` : "Não"],
+    ...(usaTaxi ? [["Endereço", endereco]] : []),
+    ["Total estimado", reais(total)]
   ];
   $("resumo").replaceChildren(...linhas.map(([a, b]) => {
     const div = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
@@ -483,6 +591,7 @@ function mostrar(n, focar = true){
   $("avancar").hidden = n === 4;
   $("avancar").textContent = n === 3 ? "Conferir pedido" : "Continuar";
   $("erro").textContent = "";
+  if (n === 3) renderizarOpcoesTaxi();
   if (n === 4) montarResumo();
   if (focar){
     $("agendar").scrollIntoView();
